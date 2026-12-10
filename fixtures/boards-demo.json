@@ -1,0 +1,349 @@
+[
+  {
+    "action": "stage-board-copy-draft",
+    "data": {
+      "draft_id": "board-previous-edition",
+      "batch_id": "batch-prev",
+      "scope": "west-hall-counter",
+      "board_order": [
+        "hours",
+        "stepfree",
+        "closure"
+      ],
+      "board_labels": {
+        "hours": "开放时间牌",
+        "stepfree": "无台阶通达牌",
+        "closure": "临时关闭窗牌"
+      },
+      "sets": [
+        {
+          "id": "prev-correct",
+          "boards": {
+            "hours": "西厅安静区 05:50–23:10 开放",
+            "stepfree": "西侧一号电梯全程无台阶通达",
+            "closure": "B4 通道 09:00–09:20 临时关闭"
+          }
+        },
+        {
+          "id": "prev-other",
+          "boards": {
+            "hours": "西厅安静区 06:00–23:00 开放",
+            "stepfree": "B4 扶梯与二号电梯均可无台阶通达",
+            "closure": "B4 通道 09:00–09:20 临时关闭"
+          }
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 2,
+      "set_count": 2,
+      "replayed": false
+    }
+  },
+  {
+    "action": "schedule-board-verification",
+    "data": {
+      "draft_id": "board-previous-edition",
+      "shift_id": "demo-prev-shift",
+      "max_worst_calls": 3,
+      "max_average_calls": 3,
+      "counter": "counter-1",
+      "actor": "duty-00"
+    },
+    "expect": {
+      "accepted": true,
+      "shift_no": 1,
+      "worst_calls": 1,
+      "average_calls": 1.0,
+      "next_board": "hours",
+      "status": "active"
+    }
+  },
+  {
+    "action": "submit-board-report",
+    "data": {
+      "shift_id": "demo-prev-shift",
+      "board": "hours",
+      "text": "西厅安静区 05:50–23:10 开放"
+    },
+    "expect": {
+      "status": "identified",
+      "set_id": "prev-correct",
+      "call_number": 1,
+      "complete": true
+    }
+  },
+  {
+    "action": "publish-verified-board-set",
+    "data": {
+      "shift_id": "demo-prev-shift"
+    },
+    "expect": {
+      "published": true,
+      "changed": true,
+      "generation": 1,
+      "set_id": "prev-correct"
+    }
+  },
+  {
+    "action": "query-current-board-notices",
+    "data": {
+      "scope": "west-hall-counter"
+    },
+    "expect": {
+      "set_id": "prev-correct",
+      "generation": 1
+    }
+  },
+  {
+    "action": "stage-board-copy-draft",
+    "data": {
+      "draft_id": "board-batch-12",
+      "batch_id": "batch-20261210-12",
+      "scope": "west-hall-counter",
+      "board_order": [
+        "hours",
+        "stepfree",
+        "closure"
+      ],
+      "board_labels": {
+        "hours": "开放时间牌",
+        "stepfree": "无台阶通达牌",
+        "closure": "临时关闭窗牌"
+      },
+      "copies": [
+        {
+          "copy_id": "CP-delta-stepfree",
+          "set_id": "set-delta",
+          "board": "stepfree",
+          "text": "B4 扶梯与二号电梯均可无台阶通达"
+        },
+        {
+          "copy_id": "CP-alpha-hours",
+          "set_id": "set-alpha",
+          "board": "hours",
+          "text": "西厅安静区 06:00–23:00 开放"
+        },
+        {
+          "copy_id": "CP-gamma-hours",
+          "set_id": "set-gamma",
+          "board": "hours",
+          "text": "西厅安静区 06:30–22:30 开放"
+        },
+        {
+          "copy_id": "CP-alpha-closure",
+          "set_id": "set-alpha",
+          "board": "closure",
+          "text": "B4 通道 12:00–13:00 临时关闭"
+        },
+        {
+          "copy_id": "CP-delta-closure",
+          "set_id": "set-delta",
+          "board": "closure",
+          "text": "B4 通道 11:50–13:10 临时关闭"
+        },
+        {
+          "copy_id": "CP-alpha-stepfree",
+          "set_id": "set-alpha",
+          "board": "stepfree",
+          "text": "西侧一号电梯全程无台阶通达"
+        },
+        {
+          "copy_id": "CP-beta-closure",
+          "set_id": "set-beta",
+          "board": "closure",
+          "text": "B4 通道 12:00–13:00 临时关闭"
+        },
+        {
+          "copy_id": "CP-beta-hours",
+          "set_id": "set-beta",
+          "board": "hours",
+          "text": "西厅安静区 06:30–22:30 开放"
+        },
+        {
+          "copy_id": "CP-delta-hours",
+          "set_id": "set-delta",
+          "board": "hours",
+          "text": "西厅安静区 06:30–22:30 开放"
+        },
+        {
+          "copy_id": "CP-gamma-stepfree",
+          "set_id": "set-gamma",
+          "board": "stepfree",
+          "text": "B4 扶梯与二号电梯均可无台阶通达"
+        },
+        {
+          "copy_id": "CP-beta-stepfree",
+          "set_id": "set-beta",
+          "board": "stepfree",
+          "text": "西侧一号电梯全程无台阶通达"
+        },
+        {
+          "copy_id": "CP-gamma-closure",
+          "set_id": "set-gamma",
+          "board": "closure",
+          "text": "B4 通道 12:10–12:50 临时关闭"
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 4,
+      "copy_count": 12,
+      "set_count": 4,
+      "replayed": false
+    }
+  },
+  {
+    "action": "plan-board-verification",
+    "data": {
+      "draft_id": "board-batch-12"
+    },
+    "expect": {
+      "worst_calls": 2,
+      "average_calls": 1.5,
+      "decision": "ready",
+      "schedulable": true,
+      "root_board": "closure"
+    }
+  },
+  {
+    "action": "schedule-board-verification",
+    "data": {
+      "draft_id": "board-batch-12",
+      "max_worst_calls": 1,
+      "max_average_calls": 1
+    },
+    "expect": {
+      "accepted": false,
+      "decision": "return_to_draft",
+      "reason": "caps_exceeded"
+    }
+  },
+  {
+    "action": "schedule-board-verification",
+    "data": {
+      "draft_id": "board-batch-12",
+      "shift_id": "demo-batch-shift",
+      "max_worst_calls": 3,
+      "max_average_calls": 2,
+      "counter": "counter-1",
+      "actor": "duty-01"
+    },
+    "expect": {
+      "accepted": true,
+      "shift_no": 2,
+      "worst_calls": 2,
+      "average_calls": 1.5,
+      "next_board": "closure",
+      "status": "active"
+    }
+  },
+  {
+    "action": "query-current-board-notices",
+    "data": {
+      "scope": "west-hall-counter"
+    },
+    "expect": {
+      "set_id": "prev-correct",
+      "generation": 1
+    }
+  },
+  {
+    "action": "submit-board-report",
+    "data": {
+      "shift_id": "demo-batch-shift",
+      "board": "closure",
+      "text": "B4 通道 12:00–13:00 临时关闭"
+    },
+    "expect": {
+      "status": "asking",
+      "next_board": "hours",
+      "call_number": 2
+    }
+  },
+  {
+    "action": "query-current-board-notices",
+    "data": {
+      "scope": "west-hall-counter"
+    },
+    "expect": {
+      "set_id": "prev-correct",
+      "generation": 1
+    }
+  },
+  {
+    "action": "submit-board-report",
+    "data": {
+      "shift_id": "demo-batch-shift",
+      "board": "hours",
+      "text": "西厅安静区 06:00–23:00 开放"
+    },
+    "expect": {
+      "status": "identified",
+      "set_id": "set-alpha",
+      "call_number": 2,
+      "complete": true,
+      "ready_to_publish": true
+    }
+  },
+  {
+    "action": "publish-verified-board-set",
+    "data": {
+      "shift_id": "demo-batch-shift"
+    },
+    "expect": {
+      "published": true,
+      "changed": true,
+      "generation": 2,
+      "set_id": "set-alpha"
+    }
+  },
+  {
+    "action": "query-current-board-notices",
+    "data": {
+      "scope": "west-hall-counter"
+    },
+    "expect": {
+      "set_id": "set-alpha",
+      "generation": 2,
+      "consistent": true,
+      "all_citations_from_set": "set-alpha"
+    }
+  },
+  {
+    "action": "record-late-board-callback",
+    "data": {
+      "shift_id": "demo-batch-shift",
+      "board": "closure",
+      "text": "B4 通道全天关闭（迟到的回电记录，与本班采信答复抵触）",
+      "source": "late-line-7"
+    },
+    "expect": {
+      "recorded": true,
+      "conflict": true,
+      "shift_no": 2,
+      "board": "closure"
+    }
+  },
+  {
+    "action": "get-verification-shift",
+    "data": {
+      "shift_no": 2
+    },
+    "expect": {
+      "shift_no": 2,
+      "conflict_count": 1,
+      "status": "published"
+    }
+  },
+  {
+    "action": "query-current-board-notices",
+    "data": {
+      "scope": "west-hall-counter"
+    },
+    "expect": {
+      "set_id": "set-alpha",
+      "generation": 2
+    }
+  }
+]

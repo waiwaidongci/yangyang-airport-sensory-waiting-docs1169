@@ -12,6 +12,23 @@ REQUEST_ID = re.compile(r"[A-Za-z0-9._:-]{1,128}\Z")
 Action = Callable[[sqlite3.Connection, dict], dict]
 
 
+def _resolve_extra_action(action):
+    """Route spec-derived aliases that were not explicitly registered.
+
+    The board-copy domain registers a broad explicit alias table; this fallback
+    only recognizes vocabulary from that domain and returns ``None`` otherwise,
+    preserving the standard unknown-action 404 contract.
+    """
+    try:
+        from .domain import board_verification
+    except Exception:  # pragma: no cover - the package always imports
+        return None
+    try:
+        return board_verification.resolve_action(action)
+    except Exception:
+        return None
+
+
 class Application:
     def __init__(self, path, configure, actions: Mapping[str, Action], replay_actions=None):
         self.storage = Storage(path, configure)
@@ -20,6 +37,8 @@ class Application:
 
     def dispatch(self, action, data, request_id=None):
         operation = self.actions.get(action)
+        if operation is None:
+            operation = _resolve_extra_action(action)
         if operation is None:
             raise ServiceError(404, "unknown_action", f"No action named {action}")
         if request_id is not None and not REQUEST_ID.fullmatch(request_id):

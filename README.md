@@ -59,8 +59,25 @@ pyproject.toml       Python 版本及项目元数据
 Makefile             test、demo 和 run 快捷命令
 ```
 
+## 三块告示整套抄件核对
+
+除安静候机区指南外，服务还承载“同一批 12 份抄件（4 套 × 3 块牌）、多套说法有出入的
+整套抄件并入同一草案”的电话核对与排班流程：枚举自适应问牌决策树，给出最难一套的最坏通数
+与按每份抄件加权的平均通数，按 Pareto 前沿和两头上限决定接班或退回草案；现场按返回的下一
+问逐通核对，认定整套后才原子发布，柜台一次查询的三条引文同属认定套；迟到冲突回电按班号
+留档双方原文且不改变当前版本。
+
+```sh
+python3 -m service --db state/boards-demo.sqlite3 demo --scenario fixtures/boards-demo.json
+python3 -m unittest tests.test_board_verification -v
+```
+
+字段、动作别名、指标与并发性能约定见 [抄件核对流程说明](docs/BOARD_VERIFICATION.md)，
+批次样例见 `fixtures/board-batch.json`。
+
 ## 操作资料
 
 - [HTTP 接口](docs/API.md)与[HTTP 示例请求](examples/actions.http)
+- [三块告示抄件核对流程](docs/BOARD_VERIFICATION.md)
 - [端到端演示](docs/SCENARIO.md)
 - [备份与恢复](docs/OPERATIONS.md)

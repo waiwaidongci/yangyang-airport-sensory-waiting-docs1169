@@ -39,6 +39,9 @@ class Storage:
         db.row_factory = sqlite3.Row
         try:
             db.execute("PRAGMA foreign_keys=ON")
+            # WAL keeps readers non-blocking; NORMAL avoids an fsync per commit
+            # while remaining durable across process failures for this local store.
+            db.execute("PRAGMA synchronous=NORMAL")
             yield db
         finally:
             db.close()

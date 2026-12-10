@@ -1,0 +1,124 @@
+{
+  "description": "同批12份抄件：4套完整告示抄件（每套3块牌），送达顺序已打乱。",
+  "scope": "west-hall-counter",
+  "draft_id": "board-batch-12",
+  "batch_id": "batch-20261210-12",
+  "board_order": [
+    "hours",
+    "stepfree",
+    "closure"
+  ],
+  "board_labels": {
+    "hours": "开放时间牌",
+    "stepfree": "无台阶通达牌",
+    "closure": "临时关闭窗牌"
+  },
+  "copies": [
+    {
+      "copy_id": "CP-delta-stepfree",
+      "set_id": "set-delta",
+      "board": "stepfree",
+      "text": "B4 扶梯与二号电梯均可无台阶通达"
+    },
+    {
+      "copy_id": "CP-alpha-hours",
+      "set_id": "set-alpha",
+      "board": "hours",
+      "text": "西厅安静区 06:00–23:00 开放"
+    },
+    {
+      "copy_id": "CP-gamma-hours",
+      "set_id": "set-gamma",
+      "board": "hours",
+      "text": "西厅安静区 06:30–22:30 开放"
+    },
+    {
+      "copy_id": "CP-alpha-closure",
+      "set_id": "set-alpha",
+      "board": "closure",
+      "text": "B4 通道 12:00–13:00 临时关闭"
+    },
+    {
+      "copy_id": "CP-delta-closure",
+      "set_id": "set-delta",
+      "board": "closure",
+      "text": "B4 通道 11:50–13:10 临时关闭"
+    },
+    {
+      "copy_id": "CP-alpha-stepfree",
+      "set_id": "set-alpha",
+      "board": "stepfree",
+      "text": "西侧一号电梯全程无台阶通达"
+    },
+    {
+      "copy_id": "CP-beta-closure",
+      "set_id": "set-beta",
+      "board": "closure",
+      "text": "B4 通道 12:00–13:00 临时关闭"
+    },
+    {
+      "copy_id": "CP-beta-hours",
+      "set_id": "set-beta",
+      "board": "hours",
+      "text": "西厅安静区 06:30–22:30 开放"
+    },
+    {
+      "copy_id": "CP-delta-hours",
+      "set_id": "set-delta",
+      "board": "hours",
+      "text": "西厅安静区 06:30–22:30 开放"
+    },
+    {
+      "copy_id": "CP-gamma-stepfree",
+      "set_id": "set-gamma",
+      "board": "stepfree",
+      "text": "B4 扶梯与二号电梯均可无台阶通达"
+    },
+    {
+      "copy_id": "CP-beta-stepfree",
+      "set_id": "set-beta",
+      "board": "stepfree",
+      "text": "西侧一号电梯全程无台阶通达"
+    },
+    {
+      "copy_id": "CP-gamma-closure",
+      "set_id": "set-gamma",
+      "board": "closure",
+      "text": "B4 通道 12:10–12:50 临时关闭"
+    }
+  ],
+  "truth_for_demo": "set-alpha",
+  "previous": {
+    "draft_id": "board-previous-edition",
+    "batch_id": "batch-prev",
+    "scope": "west-hall-counter",
+    "board_order": [
+      "hours",
+      "stepfree",
+      "closure"
+    ],
+    "board_labels": {
+      "hours": "开放时间牌",
+      "stepfree": "无台阶通达牌",
+      "closure": "临时关闭窗牌"
+    },
+    "sets": [
+      {
+        "id": "prev-correct",
+        "boards": {
+          "hours": "西厅安静区 05:50–23:10 开放",
+          "stepfree": "西侧一号电梯全程无台阶通达",
+          "closure": "B4 通道 09:00–09:20 临时关闭"
+        }
+      },
+      {
+        "id": "prev-other",
+        "boards": {
+          "hours": "西厅安静区 06:00–23:00 开放",
+          "stepfree": "B4 扶梯与二号电梯均可无台阶通达",
+          "closure": "B4 通道 09:00–09:20 临时关闭"
+        }
+      }
+    ]
+  }
+}

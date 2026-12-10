@@ -1,0 +1,137 @@
+@base = http://127.0.0.1:19920
+
+### Health / discovery
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+# 1. Cataloger stages several complete, disagreeing copy sets in one draft.
+#    The canonical 12-sheet (4 sets x 3 boards) batch lives in
+#    fixtures/board-batch.json; this inline example uses explicit sets.
+POST {{base}}/v1/actions/stage-board-copy-draft
+Content-Type: application/json
+
+{
+  "draft_id": "boards-demo-http",
+  "scope": "west-counter",
+  "board_order": ["hours", "stepfree", "closure"],
+  "board_labels": {"hours": "开放时间牌", "stepfree": "无台阶通达牌", "closure": "临时关闭窗牌"},
+  "sets": [
+    {"id": "set-alpha", "boards": {
+      "hours": "西厅安静区 06:00–23:00 开放",
+      "stepfree": "西侧一号电梯全程无台阶通达",
+      "closure": "B4 通道 12:00–13:00 临时关闭"}},
+    {"id": "set-beta", "boards": {
+      "hours": "西厅安静区 06:30–22:30 开放",
+      "stepfree": "西侧一号电梯全程无台阶通达",
+      "closure": "B4 通道 12:00–13:00 临时关闭"}},
+    {"id": "set-gamma", "boards": {
+      "hours": "西厅安静区 06:30–22:30 开放",
+      "stepfree": "B4 扶梯与二号电梯均可无台阶通达",
+      "closure": "B4 通道 12:10–12:50 临时关闭"}},
+    {"id": "set-delta", "boards": {
+      "hours": "西厅安静区 06:30–22:30 开放",
+      "stepfree": "B4 扶梯与二号电梯均可无台阶通达",
+      "closure": "B4 通道 11:50–13:10 临时关闭"}}
+  ]
+}
+
+###
+
+# 2. Scheduler asks for the two numbers and the Pareto frontier before dialing.
+POST {{base}}/v1/actions/plan-board-verification
+Content-Type: application/json
+
+{"draft_id": "boards-demo-http"}
+
+###
+
+# 3. Caps on both heads: accept the shift and receive the first question.
+#    No feasible method -> HTTP 200 {"accepted": false, "decision": "return_to_draft"}.
+POST {{base}}/v1/actions/schedule-board-verification
+Content-Type: application/json
+
+{
+  "draft_id": "boards-demo-http",
+  "shift_id": "http-shift-1",
+  "counter": "counter-1",
+  "actor": "duty-01",
+  "max_worst_calls": 3,
+  "max_average_calls": 2
+}
+
+###
+
+# 4. Counter keeps serving the previous edition while verification runs.
+POST {{base}}/v1/actions/query-current-board-notices
+Content-Type: application/json
+
+{"scope": "west-counter"}
+
+###
+
+# 5. Report the first asked board's original text (one board per call).
+#    The response carries the next question (here: board "hours").
+POST {{base}}/v1/actions/submit-board-report
+Content-Type: application/json
+
+{
+  "shift_id": "http-shift-1",
+  "board": "closure",
+  "text": "B4 通道 12:00–13:00 临时关闭"
+}
+
+###
+
+# 6. Second call identifies set-alpha.
+POST {{base}}/v1/actions/submit-board-report
+Content-Type: application/json
+
+{
+  "shift_id": "http-shift-1",
+  "board": "hours",
+  "text": "西厅安静区 06:00–23:00 开放"
+}
+
+###
+
+# 7. Only now publish the identified set atomically.
+POST {{base}}/v1/actions/publish-verified-board-set
+Content-Type: application/json
+
+{"shift_id": "http-shift-1"}
+
+###
+
+# 8. One counter query: every quotation comes from the identified set.
+POST {{base}}/v1/actions/find-board-notices
+Content-Type: application/json
+
+{"scope": "west-counter"}
+
+###
+
+# 9. A late callback contradicting an accepted answer is recorded by shift.
+POST {{base}}/v1/actions/record-late-callback
+Content-Type: application/json
+
+{
+  "shift_id": "http-shift-1",
+  "board": "closure",
+  "text": "B4 通道全天关闭（迟到回电）",
+  "source": "late-line"
+}
+
+###
+
+# 10. Look up both sides' reported originals by shift number; the counter
+#     continues to serve the latest verified-clear edition.
+POST {{base}}/v1/actions/lookup-shift-by-number
+Content-Type: application/json
+
+{"shift_no": 1}
