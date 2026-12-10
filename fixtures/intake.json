@@ -1,0 +1,277 @@
+{
+  "first": {
+    "state": "waiting_guide_ready",
+    "issuable": true,
+    "terminal": "terminal-b",
+    "space": "quiet-nook-b4",
+    "window": [
+      620,
+      670
+    ],
+    "stepfree": true,
+    "diagnostic": {
+      "metric": "continuous-accessible-quiet-minutes",
+      "expected": {
+        "required_minutes": 35
+      },
+      "observed": {
+        "quiet_minutes": 90,
+        "route_minutes": 65,
+        "shared_minutes": 65,
+        "closure_minutes": 5,
+        "longest_contiguous_minutes": 50
+      },
+      "failed": []
+    }
+  },
+  "second": {
+    "state": "quiet_window_not_continuous",
+    "issuable": false,
+    "diagnostic": {
+      "metric": "continuous-accessible-quiet-minutes",
+      "expected": {
+        "required_minutes": 35
+      },
+      "observed": {
+        "quiet_minutes": 90,
+        "route_minutes": 65,
+        "shared_minutes": 65,
+        "closure_minutes": 36,
+        "longest_contiguous_minutes": 15
+      },
+      "failed": [
+        "continuous_window"
+      ]
+    }
+  },
+  "initial": {
+    "shelf": "reading-room",
+    "edition": "morning-edition",
+    "expected_generation": 0,
+    "rows": [
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "bulletin-1",
+        "record": {
+          "heading": "B4 安静等候区",
+          "quotation": "低眩光安静区在 600 至 690 分钟段可以使用。",
+          "airport": "bay-air",
+          "terminal": "terminal-b",
+          "concourse": "west",
+          "space": "quiet-nook-b4",
+          "guide": "winter-guide",
+          "kind": "quiet-zone",
+          "windows": [
+            [
+              600,
+              690
+            ]
+          ],
+          "features": [
+            "quiet",
+            "low-glare"
+          ],
+          "stepfree": true
+        }
+      },
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "bulletin-2",
+        "record": {
+          "heading": "B4 西厅通达图",
+          "quotation": "无台阶路线在 605 至 670 分钟段开放。",
+          "airport": "bay-air",
+          "terminal": "terminal-b",
+          "concourse": "west",
+          "space": "quiet-nook-b4",
+          "guide": "winter-guide",
+          "kind": "stepfree-guide",
+          "windows": [
+            [
+              605,
+              670
+            ]
+          ],
+          "features": [],
+          "stepfree": true
+        }
+      },
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "bulletin-3",
+        "record": {
+          "heading": "B4 通道临时告示",
+          "quotation": "通道在 615 至 620 分钟段暂停通达。",
+          "airport": "bay-air",
+          "terminal": "terminal-b",
+          "concourse": "west",
+          "space": "quiet-nook-b4",
+          "guide": "winter-guide",
+          "kind": "temporary-closure",
+          "windows": [
+            [
+              615,
+              620
+            ]
+          ],
+          "features": [],
+          "stepfree": true
+        }
+      },
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "damaged-import",
+        "record": {
+          "heading": "B4 安静等候区",
+          "quotation": "低眩光安静区在 600 至 690 分钟段可以使用。",
+          "airport": "bay-air",
+          "terminal": "terminal-b",
+          "concourse": "west",
+          "space": "quiet-nook-b4",
+          "guide": "winter-guide",
+          "kind": "quiet-zone",
+          "windows": [
+            [
+              690,
+              600
+            ]
+          ],
+          "features": [
+            "quiet",
+            "low-glare"
+          ],
+          "stepfree": true
+        }
+      }
+    ]
+  },
+  "revised": {
+    "shelf": "reading-room",
+    "edition": "afternoon-edition",
+    "expected_generation": 1,
+    "rows": [
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "bulletin-3",
+        "record": {
+          "heading": "B4 通道临时告示",
+          "quotation": "西厅临时告示将受限时段登记为 620–656 分钟。",
+          "airport": "bay-air",
+          "terminal": "terminal-b",
+          "concourse": "west",
+          "space": "quiet-nook-b4",
+          "guide": "winter-guide",
+          "kind": "temporary-closure",
+          "windows": [
+            [
+              620,
+              656
+            ]
+          ],
+          "features": [],
+          "stepfree": true
+        }
+      }
+    ]
+  },
+  "repaired": {
+    "shelf": "reading-room",
+    "edition": "verified-edition",
+    "expected_generation": 2,
+    "rows": [
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "bulletin-3",
+        "record": {
+          "heading": "B4 通道临时告示",
+          "quotation": "咨询台复核，临时关闭仍为 615–620 分钟段。",
+          "airport": "bay-air",
+          "terminal": "terminal-b",
+          "concourse": "west",
+          "space": "quiet-nook-b4",
+          "guide": "winter-guide",
+          "kind": "temporary-closure",
+          "windows": [
+            [
+              615,
+              620
+            ]
+          ],
+          "features": [],
+          "stepfree": true
+        }
+      }
+    ]
+  },
+  "grant": {
+    "shelf": "reading-room",
+    "actor": "lead-reader",
+    "expected_epoch": 0,
+    "expires": 80,
+    "role": "editor",
+    "channels": [
+      "traveler-guide"
+    ],
+    "scopes": [
+      "published"
+    ],
+    "sponsor": "none"
+  },
+  "request": {
+    "shelf": "reading-room",
+    "actor": "lead-reader",
+    "channel": "traveler-guide",
+    "query": {
+      "words": "B4 安静 低眩光",
+      "airport": "bay-air",
+      "terminal": "terminal-b",
+      "concourse": "west",
+      "guide": "winter-guide",
+      "window": [
+        600,
+        690
+      ],
+      "required_minutes": 35,
+      "features": [
+        "quiet",
+        "low-glare"
+      ],
+      "stepfree": true
+    }
+  },
+  "file": {
+    "file": "counter-question-12",
+    "actor": "lead-reader"
+  },
+  "handoff": {
+    "file": "counter-question-12",
+    "actor": "lead-reader",
+    "copy": "receipt-12"
+  },
+  "changes": {
+    "required_minutes": 55
+  },
+  "stage": "stage-airport-waiting-guide",
+  "publish": "publish-airport-waiting-guide",
+  "search": "find-sensory-waiting-guide",
+  "open": "open-airport-waiting-question",
+  "diagnose": "diagnose-quiet-window-intersection"
+}
